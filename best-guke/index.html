@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261212-guke-v2">
+<meta name="build" content="20261212-layout-v1">
 <title>贝思特宠物医院骨外科中心 · 高德门店经营分析报告</title>
 <style>
 :root{
@@ -143,20 +143,58 @@ footer{background:#0a0a14;color:#fff;padding:24px;text-align:center;font-size:13
 .footer-inner{max-width:1080px;margin:0 auto}
 .footer-credit{display:inline-block;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:12px}
 .print-btn{position:fixed;right:22px;bottom:22px;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(79,70,229,.35);cursor:pointer;z-index:100}
+/* ===== 竞争环境卡片（移动端友好） ===== */
+.env-card{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #ddd6fe;border-left:5px solid var(--primary-2);border-radius:14px;padding:20px;margin:18px 0}
+.env-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.env-title{font-size:17px;font-weight:800;color:var(--ink)}
+.env-badge{background:var(--destructive);color:#fff;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+.env-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.env-kpi{background:#fff;border:1px solid #e9e5ff;border-radius:12px;padding:14px;text-align:center}
+.env-kpi .ek-n{font-size:30px;font-weight:800;color:var(--primary);line-height:1.1}
+.env-kpi .ek-l{font-size:12px;color:var(--ink-3);margin-top:6px}
+.env-block{margin-top:12px}
+.env-label{font-size:12px;color:var(--ink-3);font-weight:700;letter-spacing:.4px;margin-bottom:8px}
+.env-chips{display:flex;flex-wrap:wrap;gap:8px}
+.env-chip{background:#fff;border:1px solid #ddd6fe;color:#5b21b6;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.env-chip.peer{background:rgba(79,70,229,.08);color:var(--primary)}
+.env-note{font-size:13px;color:var(--ink-2);line-height:1.75;margin-top:12px;padding-top:12px;border-top:1px dashed #ddd6fe}
 @media (max-width:820px){
   .snapshot{grid-template-columns:repeat(3,1fr)}
   .case-grid{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:28px}
-  section{padding:24px 18px}
+  section{padding:22px 18px}
   .nav{display:none}
+  .env-card{padding:16px}
 }
 @media (max-width:560px){
+  .wrap{padding-left:14px;padding-right:14px}
+  section{padding:20px 14px;border-radius:14px}
+  .hero{margin:0 -14px 20px;padding:36px 20px 42px}
+  .hero h1{font-size:24px}
   .snapshot,.hl,.metric-grid,.mini-grid,.service-grid,.case-grid{grid-template-columns:1fr}
-  .funnel-head,.funnel-row{grid-template-columns:86px 1fr 84px;gap:8px;font-size:12px}
-  .hero{padding:38px 22px 44px}
-  .hero h1{font-size:25px}
+  .funnel-head{display:none}
+  .funnel-row{grid-template-columns:1fr;gap:6px;padding:10px 12px}
+  .funnel-row .ratio{text-align:left}
+  .table-scroll{overflow:visible;border:0;margin:12px 0}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:10px 12px}
+  td{border:0;border-bottom:1px dashed var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.6}
+  td::before{content:attr(data-label);flex:0 0 84px;color:var(--ink-3);font-size:12px;font-weight:700}
+  td:last-child{border-bottom:0}
+  .nc-row{flex-wrap:wrap;gap:4px 10px}
+  .nc-price{margin-left:auto}
+  .diag-fig{padding:8px}
+  .diag-fig img{max-height:none}
+  .case-scroll{max-height:480px;-webkit-overflow-scrolling:touch}
+  .details-fold summary{padding:12px 14px;font-size:14px}
+  .print-btn{right:14px;bottom:14px;padding:10px 14px;font-size:13px}
+  .env-kpi .ek-n{font-size:26px}
+  .env-chip{font-size:12px;padding:5px 9px}
 }
 @media print{
+  td::before{display:none!important}
+
   body{background:#fff}
   .brand-header,.print-btn,.nav{position:static;display:none}
   section{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
@@ -209,20 +247,20 @@ footer{background:#0a0a14;color:#fff;padding:24px;text-align:center;font-size:13
   <div class="table-scroll">
     <table class="data-table">
       <tr><th>项目</th><th>内容</th></tr>
-      <tr><td>门店名称</td><td>贝思特宠物医院骨外科中心</td></tr>
-      <tr><td>门店分类</td><td>宠物医院</td></tr>
-      <tr><td>所在区域</td><td>四川省成都市锦江区</td></tr>
-      <tr><td>详细地址</td><td>通宝街256号（东大路地铁站B口步行240米）</td></tr>
-      <tr><td>认证与年限</td><td>页面显示<b>收录 6 年</b>；标签“很干净”</td></tr>
-      <tr><td>服务标签</td><td>页面可见“很干净”；门头可见“全科诊疗 / 骨外科中心”，但骨外科能力未转为可搜索标签</td></tr>
-      <tr><td>营业时间</td><td><b>周一至周日 09:00–22:00</b>，非 24 小时</td></tr>
-      <tr><td>照片数</td><td><b>16 张</b>（Logo、门头、内部环境等）</td></tr>
-      <tr><td>距离参照</td><td>搜索卡片显示距当前位置 <b>682 米</b>、距省畜科院兽医所 682 米；驾车 20 公里 35 分钟</td></tr>
-      <tr><td>评价情况</td><td>截图仅见“事前说明清楚吗？”五星评分入口、“立即评价”“兑好礼”，未展示评价正文</td></tr>
-      <tr><td>团购露出</td><td>本店截图未见明确团购套餐露出；竞品均有团购/礼包价格锚点</td></tr>
-      <tr><td>竞争环境</td><td>经营报告图示周边同行 <b>59 家</b>、已合作 <b>24 家</b>（以原图为准）</td></tr>
-      <tr><td>信息一致性</td><td>店名含“骨外科中心”，分类为“宠物医院”，营业时间明确；未发现名称与时间冲突，但专科能力未在标签中露出</td></tr>
-      <tr><td>直接竞品</td><td>米洛宠物医院 262m（V6 · 24h · ¥19.9）· 悠爱宠物医院24小时危重症 2.7km（V6 · ¥113）· 萌宠佳园宠物诊所 3.6km（V6 · ¥80）</td></tr>
+      <tr><td data-label="项目">门店名称</td><td data-label="内容">贝思特宠物医院骨外科中心</td></tr>
+      <tr><td data-label="项目">门店分类</td><td data-label="内容">宠物医院</td></tr>
+      <tr><td data-label="项目">所在区域</td><td data-label="内容">四川省成都市锦江区</td></tr>
+      <tr><td data-label="项目">详细地址</td><td data-label="内容">通宝街256号（东大路地铁站B口步行240米）</td></tr>
+      <tr><td data-label="项目">认证与年限</td><td data-label="内容">页面显示<b>收录 6 年</b>；标签“很干净”</td></tr>
+      <tr><td data-label="项目">服务标签</td><td data-label="内容">页面可见“很干净”；门头可见“全科诊疗 / 骨外科中心”，但骨外科能力未转为可搜索标签</td></tr>
+      <tr><td data-label="项目">营业时间</td><td data-label="内容"><b>周一至周日 09:00–22:00</b>，非 24 小时</td></tr>
+      <tr><td data-label="项目">照片数</td><td data-label="内容"><b>16 张</b>（Logo、门头、内部环境等）</td></tr>
+      <tr><td data-label="项目">距离参照</td><td data-label="内容">搜索卡片显示距当前位置 <b>682 米</b>、距省畜科院兽医所 682 米；驾车 20 公里 35 分钟</td></tr>
+      <tr><td data-label="项目">评价情况</td><td data-label="内容">截图仅见“事前说明清楚吗？”五星评分入口、“立即评价”“兑好礼”，未展示评价正文</td></tr>
+      <tr><td data-label="项目">团购露出</td><td data-label="内容">本店截图未见明确团购套餐露出；竞品均有团购/礼包价格锚点</td></tr>
+      <tr><td data-label="项目">竞争环境</td><td data-label="内容">经营报告图示周边同行 <b>59 家</b>、已合作 <b>24 家</b>（以原图为准）</td></tr>
+      <tr><td data-label="项目">信息一致性</td><td data-label="内容">店名含“骨外科中心”，分类为“宠物医院”，营业时间明确；未发现名称与时间冲突，但专科能力未在标签中露出</td></tr>
+      <tr><td data-label="项目">直接竞品</td><td data-label="内容">米洛宠物医院 262m（V6 · 24h · ¥19.9）· 悠爱宠物医院24小时危重症 2.7km（V6 · ¥113）· 萌宠佳园宠物诊所 3.6km（V6 · ¥80）</td></tr>
     </table>
   </div>
   <details class="details-fold">
@@ -246,16 +284,16 @@ footer{background:#0a0a14;color:#fff;padding:24px;text-align:center;font-size:13
   <div class="table-scroll">
     <table class="data-table">
       <tr><th>指标</th><th>本店</th><th>周边</th><th>同城</th><th>诊断</th></tr>
-      <tr><td>曝光量</td><td>1.1万</td><td>58.5万</td><td>853.7万</td><td class="gap-bad">绝对量显著低于区域汇总</td></tr>
-      <tr><td>搜索量</td><td>1490</td><td>16万</td><td>223万</td><td class="gap-bad">入口规模偏小</td></tr>
-      <tr><td>泛搜量</td><td>791</td><td>12.9万</td><td>176.5万</td><td>泛搜占比 53.1%</td></tr>
-      <tr><td>精搜量</td><td>699</td><td>3万</td><td>46.5万</td><td class="gap-good">精搜占比 46.9%，高于周边与同城</td></tr>
-      <tr><td>点击量</td><td>422</td><td>2.1万</td><td>32.5万</td><td>点击基数小</td></tr>
-      <tr><td>曝光→点击转化率</td><td>3.6%</td><td>3.4%（比您低 6.7%）</td><td>3.7%（比您高 0.5%）</td><td class="gap-warn">略优于周边、略低于同城</td></tr>
-      <tr><td>导航量</td><td>245</td><td>9236</td><td>13.7万</td><td>—</td></tr>
-      <tr><td>点击→导航转化率</td><td>58.0%</td><td>42.8%（比您低 26.1%）</td><td>39.9%（比您低 31.1%）</td><td class="gap-good">到店意图极强</td></tr>
-      <tr><td>来电量</td><td>6</td><td>1134</td><td>2万</td><td class="gap-bad">咨询入口几乎未打开</td></tr>
-      <tr><td>点击→来电转化率</td><td>1.4%</td><td>4.9%（比您高 245%）</td><td>5.7%（比您高 302.1%）</td><td class="gap-bad">咨询转化明显偏弱</td></tr>
+      <tr><td data-label="指标">曝光量</td><td data-label="本店">1.1万</td><td data-label="周边">58.5万</td><td data-label="同城">853.7万</td><td data-label="诊断" class="gap-bad">绝对量显著低于区域汇总</td></tr>
+      <tr><td data-label="指标">搜索量</td><td data-label="本店">1490</td><td data-label="周边">16万</td><td data-label="同城">223万</td><td data-label="诊断" class="gap-bad">入口规模偏小</td></tr>
+      <tr><td data-label="指标">泛搜量</td><td data-label="本店">791</td><td data-label="周边">12.9万</td><td data-label="同城">176.5万</td><td data-label="诊断">泛搜占比 53.1%</td></tr>
+      <tr><td data-label="指标">精搜量</td><td data-label="本店">699</td><td data-label="周边">3万</td><td data-label="同城">46.5万</td><td data-label="诊断" class="gap-good">精搜占比 46.9%，高于周边与同城</td></tr>
+      <tr><td data-label="指标">点击量</td><td data-label="本店">422</td><td data-label="周边">2.1万</td><td data-label="同城">32.5万</td><td data-label="诊断">点击基数小</td></tr>
+      <tr><td data-label="指标">曝光→点击转化率</td><td data-label="本店">3.6%</td><td data-label="周边">3.4%（比您低 6.7%）</td><td data-label="同城">3.7%（比您高 0.5%）</td><td data-label="诊断" class="gap-warn">略优于周边、略低于同城</td></tr>
+      <tr><td data-label="指标">导航量</td><td data-label="本店">245</td><td data-label="周边">9236</td><td data-label="同城">13.7万</td><td data-label="诊断">—</td></tr>
+      <tr><td data-label="指标">点击→导航转化率</td><td data-label="本店">58.0%</td><td data-label="周边">42.8%（比您低 26.1%）</td><td data-label="同城">39.9%（比您低 31.1%）</td><td data-label="诊断" class="gap-good">到店意图极强</td></tr>
+      <tr><td data-label="指标">来电量</td><td data-label="本店">6</td><td data-label="周边">1134</td><td data-label="同城">2万</td><td data-label="诊断" class="gap-bad">咨询入口几乎未打开</td></tr>
+      <tr><td data-label="指标">点击→来电转化率</td><td data-label="本店">1.4%</td><td data-label="周边">4.9%（比您高 245%）</td><td data-label="同城">5.7%（比您高 302.1%）</td><td data-label="诊断" class="gap-bad">咨询转化明显偏弱</td></tr>
     </table>
   </div>
 
@@ -422,16 +460,31 @@ footer{background:#0a0a14;color:#fff;padding:24px;text-align:center;font-size:13
   <div class="table-scroll">
     <table>
       <tr><th>店名</th><th>距离</th><th>认证</th><th>标签</th><th>营业时间</th><th>团购</th><th>经营状态</th></tr>
-      <tr><td><b>贝思特宠物医院骨外科中心</b></td><td>本店</td><td>收录6年 · 很干净</td><td>很干净（骨外科仅店名体现）</td><td>09:00–22:00</td><td>未见明确露出</td><td><b>16张照片 · 682米 · 评价入口含“兑好礼”</b></td></tr>
-      <tr><td>米洛宠物医院</td><td>262m</td><td>V6</td><td>宠物疫苗 · 宠物驱虫 · 24小时营业 · 骨科专科</td><td><b>24 小时营业</b></td><td>¥19.9 · 0.7折 新宠到家体检；¥162 · 0.7折 母犬猫绝育</td><td>554人去过 · “医生手法轻柔，全程安抚宠物情绪”</td></tr>
-      <tr><td>悠爱宠物医院24小时危重症</td><td>2.7km</td><td>V6</td><td>宠物住院 · 宠物驱虫 · 免排队 · 宠物针灸</td><td><b>24 小时营业</b></td><td>¥113 · 3.6折 新宠到家防疫体检；新客10元打车券</td><td>585人去过 · “小猫突发急症，医生通宵守到天亮见好”</td></tr>
-      <tr><td>萌宠佳园宠物诊所</td><td>3.6km</td><td>V6</td><td>宠物医疗 · 宠物零食 · 24小时急诊 · 宠物疫苗</td><td><b>24 小时急诊</b></td><td>¥80 · 3.1折 宠物年度体检B超；免费基础检查</td><td>5小时前有人咨询 · “怕水猫洗澡，店员轻声安抚动作轻柔”</td></tr>
+      <tr><td data-label="店名"><b>贝思特宠物医院骨外科中心</b></td><td data-label="距离">本店</td><td data-label="认证">收录6年 · 很干净</td><td data-label="标签">很干净（骨外科仅店名体现）</td><td data-label="营业时间">09:00–22:00</td><td data-label="团购">未见明确露出</td><td data-label="经营状态"><b>16张照片 · 682米 · 评价入口含“兑好礼”</b></td></tr>
+      <tr><td data-label="店名">米洛宠物医院</td><td data-label="距离">262m</td><td data-label="认证">V6</td><td data-label="标签">宠物疫苗 · 宠物驱虫 · 24小时营业 · 骨科专科</td><td data-label="营业时间"><b>24 小时营业</b></td><td data-label="团购">¥19.9 · 0.7折 新宠到家体检；¥162 · 0.7折 母犬猫绝育</td><td data-label="经营状态">554人去过 · “医生手法轻柔，全程安抚宠物情绪”</td></tr>
+      <tr><td data-label="店名">悠爱宠物医院24小时危重症</td><td data-label="距离">2.7km</td><td data-label="认证">V6</td><td data-label="标签">宠物住院 · 宠物驱虫 · 免排队 · 宠物针灸</td><td data-label="营业时间"><b>24 小时营业</b></td><td data-label="团购">¥113 · 3.6折 新宠到家防疫体检；新客10元打车券</td><td data-label="经营状态">585人去过 · “小猫突发急症，医生通宵守到天亮见好”</td></tr>
+      <tr><td data-label="店名">萌宠佳园宠物诊所</td><td data-label="距离">3.6km</td><td data-label="认证">V6</td><td data-label="标签">宠物医疗 · 宠物零食 · 24小时急诊 · 宠物疫苗</td><td data-label="营业时间"><b>24 小时急诊</b></td><td data-label="团购">¥80 · 3.1折 宠物年度体检B超；免费基础检查</td><td data-label="经营状态">5小时前有人咨询 · “怕水猫洗澡，店员轻声安抚动作轻柔”</td></tr>
     </table>
   </div>
 
-  <div class="cred-card">
-    <b>经营报告中的竞争环境</b>
-    <span>报告长图“竞争情况分析”板块显示周边同行约 <b>59 家</b>、已合作约 <b>24 家</b>（具体数值以原图为准），并列出热门关键词与热门同行。整体属于高竞争环境：竞品普遍 V6 + 24 小时 + 团购价 + 礼包，用户比价与咨询入口非常充分。</span>
+  <div class="env-card">
+    <div class="env-head">
+      <div class="env-title">经营报告中的竞争环境</div>
+      <span class="env-badge">高竞争</span>
+    </div>
+    <div class="env-kpis">
+      <div class="env-kpi"><div class="ek-n">约 59 家</div><div class="ek-l">周边同行（以原图为准）</div></div>
+      <div class="env-kpi"><div class="ek-n">约 24 家</div><div class="ek-l">已合作同行（以原图为准）</div></div>
+    </div>
+    <div class="env-block">
+      <div class="env-label">热门关键词</div>
+      <div class="env-chips"><span class="env-chip">24小时</span><span class="env-chip">宠物医院</span><span class="env-chip">动物医院</span><span class="env-chip">宠物诊所</span><span class="env-chip">宠物体检</span></div>
+    </div>
+    <div class="env-block">
+      <div class="env-label">热门同行</div>
+      <div class="env-chips"><span class="env-chip peer">米洛宠物医院</span><span class="env-chip peer">悠爱宠物医院</span><span class="env-chip peer">萌宠佳园</span></div>
+    </div>
+    <div class="env-note">竞品普遍 V6 + 24 小时 + 团购价 + 礼包，用户比价与咨询入口非常充分。本店应把骨外科中心转成标签与套餐，并补电话/术前说明入口，把高导航意向转成到店与咨询。</div>
   </div>
 
   <div class="summary warn">
