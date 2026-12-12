@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贝思特24小时动物医院丽都路店 · 高德门店经营分析报告</title>
+<style>
+:root{
+  --primary:#4f46e5;
+  --primary-2:#7c3aed;
+  --destructive:#dc2626;
+  --success:#16a34a;
+  --warning:#d97706;
+  --amber-border:#f59e0b;
+  --bg:#f5f5f7;
+  --ink:#1a1a2e;
+  --ink-2:#3d3d56;
+  --ink-3:#6b6b85;
+  --line:#e5e5ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+.brand-header{background:#0a0a14;color:#fff;padding:12px 24px;font-size:13px;letter-spacing:.4px;position:sticky;top:0;z-index:99;border-bottom:2px solid var(--primary-2)}
+.brand-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-credit{display:inline-flex;align-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:.5px;white-space:nowrap;flex:none}
+.brand-name b{color:#a5b4fc}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:#c7d2fe;text-decoration:none;font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07)}
+.nav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);color:#fff;padding:48px 36px 52px;position:relative;overflow:hidden;border-radius:0 0 28px 28px;margin:0 -20px 24px}
+.hero::before{content:"";position:absolute;top:-90px;right:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::after{content:"";bottom:-110px;left:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.kicker{display:inline-block;background:rgba(255,255,255,.18);padding:5px 13px;border-radius:999px;font-size:12px;letter-spacing:1px;margin-bottom:14px;position:relative;z-index:1}
+.hero h1{font-size:36px;font-weight:800;margin-bottom:8px;line-height:1.22;position:relative;z-index:1}
+.hero-sub{font-size:16px;opacity:.94;position:relative;z-index:1;margin-bottom:18px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.htag{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:8px;font-size:13px;backdrop-filter:blur(8px)}
+.htag.alert{background:rgba(220,38,38,.85)}
+.htag.good{background:rgba(22,163,74,.85)}
+section{background:#fff;margin:0 0 24px;padding:32px 30px;border-radius:16px;box-shadow:0 2px 14px rgba(15,23,42,.05)}
+h2{font-size:24px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+h2 .en{font-size:13px;color:var(--ink-3);font-weight:500;letter-spacing:.5px}
+h3{font-size:18px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+h3 .no{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;padding:4px 10px;border-radius:6px;font-size:13px;font-weight:700}
+h3 .sep{color:var(--ink-3);font-weight:300}
+h3 .impact{font-size:13px;color:var(--primary);background:rgba(79,70,229,.1);padding:2px 10px;border-radius:6px;font-weight:600}
+p,li{color:var(--ink-2);font-size:15px;margin-bottom:8px}
+ul,ol{padding-left:22px;margin-bottom:12px}
+b,strong{color:var(--ink)}
+.source-line{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-3);text-align:center}
+.table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:0}
+th{background:var(--ink);color:#fff;padding:10px 12px;font-size:13px;font-weight:600;text-align:left;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+tr:nth-child(even) td{background:#fafafc}
+tr:last-child td{border-bottom:none}
+.data-table th:first-child{background:var(--primary);color:#fff}
+.data-table td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.gap-bad{color:var(--destructive);font-weight:700}
+.gap-good{color:var(--success);font-weight:700}
+.gap-warn{color:var(--warning);font-weight:700}
+.snapshot{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.snap-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center}
+.snap-card .k{font-size:11px;color:var(--ink-3);letter-spacing:.4px;margin-bottom:6px}
+.snap-card .v{font-size:24px;font-weight:800;color:var(--primary);line-height:1.2}
+.snap-card .u{font-size:11px;color:var(--ink-3);margin-top:4px}
+.snap-card.danger .v{color:var(--destructive)}
+.snap-card.success .v{color:var(--success)}
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.hl-card,.summary,.cred-card{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px}
+.hl-card b,.summary b,.cred-card b{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
+.hl-card span,.summary span,.cred-card span{color:var(--ink-2);font-size:14px;line-height:1.75}
+.hl-card.amber{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-left-color:var(--amber-border)}
+.hl-card.bad{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-left-color:var(--destructive)}
+.hl-card.good{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-left-color:var(--success)}
+.summary.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-left-color:var(--amber-border)}
+.summary.bad{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-left-color:var(--destructive)}
+.summary.good{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-left-color:var(--success)}
+.wide{grid-column:1/-1}
+.funnel{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.funnel-head,.funnel-row{display:grid;grid-template-columns:130px 1fr 120px;gap:12px;align-items:center;padding:10px 14px}
+.funnel-head{background:#f8fafc;color:var(--ink-3);font-size:12px;letter-spacing:.4px}
+.funnel-row{border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.funnel-row .label{font-weight:600;color:var(--ink)}
+.bar{background:#eef2ff;border-radius:999px;height:14px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--primary-2));min-width:12px}
+.bar .fill.green{background:linear-gradient(90deg,#34d399,#16a34a)}
+.funnel-row .ratio{text-align:right;color:var(--ink-3);font-size:12px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.mini-card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px}
+.mini-card .t{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.mini-card .n{font-size:22px;font-weight:800;color:var(--primary)}
+.mini-card .d{font-size:12px;color:var(--ink-3);margin-top:4px}
+.diag{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.diag-body{padding:18px 20px}
+.diag-label{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;margin:6px 8px 6px 0}
+.diag-label.bad{background:var(--destructive);color:#fff}
+.diag-label.good{background:var(--success);color:#fff}
+.diag-body p{font-size:14px;line-height:1.75;margin-bottom:6px}
+.diag-fig{background:#f8fafc;padding:14px;border-top:1px solid var(--line)}
+.diag-fig img{width:100%;max-height:720px;object-fit:contain;object-position:top;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{background:rgba(79,70,229,.1);color:var(--primary);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.green{background:rgba(22,163,74,.1);color:var(--success)}
+.tag.red{background:rgba(220,38,38,.1);color:var(--destructive)}
+.tag.amber{background:rgba(245,158,11,.12);color:var(--warning)}
+.no-data{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px dashed #3b82f6;border-radius:12px;padding:22px;text-align:center;color:#1e40af;font-weight:600;margin:14px 0}
+.no-data-title{font-size:15px;margin-bottom:6px}
+.no-data-sub{font-size:13px;color:#475569;font-weight:400}
+.nc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #bfdbfe;font-size:13px;color:#334155}
+.nc-row:last-child{border-bottom:none}
+.nc-price{color:#dc2626;font-weight:700;white-space:nowrap}
+.hour-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:4px solid #3b82f6;border-radius:12px;padding:18px 20px;margin:14px 0}
+.hour-title{font-size:15px;font-weight:700;color:#1e40af;margin-bottom:6px}
+.hour-time{font-size:22px;font-weight:800;color:#1e3a8a;margin-bottom:12px}
+.hour-note{margin-top:10px;font-size:12px;color:#64748b;text-align:center}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.metric-card{border:2px solid var(--line);border-radius:12px;padding:18px;text-align:center;background:#fff}
+.metric-card.good{border-color:var(--success);background:linear-gradient(135deg,#f0fdf4,#dcfce7)}
+.mc-label{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.mc-value{font-size:38px;font-weight:800;line-height:1.1;margin-bottom:6px;color:var(--success)}
+.mc-compare{font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.mc-note{font-size:12px;color:var(--ink-2);line-height:1.6}
+.case-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.case-card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.case-card .k{font-size:12px;color:var(--ink-3)}
+.case-card .v{font-size:22px;font-weight:800;color:var(--primary);margin:4px 0}
+.details-fold{border:1px solid var(--line);border-radius:12px;margin-top:16px;background:#f8fafc;overflow:hidden}
+.details-fold summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--primary);background:#fff}
+.case-scroll{max-height:560px;overflow-y:auto;background:#eef2ff;padding:12px}
+.case-scroll img{width:100%;display:block;border-radius:8px;background:#fff;margin-bottom:12px}
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+.service-card{background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid var(--line);border-radius:14px;padding:20px}
+.service-card h4{font-size:18px;font-weight:800}
+footer{background:#0a0a14;color:#fff;padding:24px;text-align:center;font-size:13px;margin-top:40px}
+.footer-inner{max-width:1080px;margin:0 auto}
+.footer-credit{display:inline-block;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:12px}
+.print-btn{position:fixed;right:22px;bottom:22px;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(79,70,229,.35);cursor:pointer;z-index:100}
+@media (max-width:820px){
+  .snapshot{grid-template-columns:repeat(3,1fr)}
+  .case-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:28px}
+  section{padding:24px 18px}
+  .nav{display:none}
+}
+@media (max-width:560px){
+  .snapshot,.hl,.metric-grid,.mini-grid,.service-grid,.case-grid{grid-template-columns:1fr}
+  .funnel-head,.funnel-row{grid-template-columns:86px 1fr 84px;gap:8px;font-size:12px}
+  .hero{padding:38px 22px 44px}
+  .hero h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}
+  .brand-header,.print-btn,.nav{position:static;display:none}
+  section{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .hero{border-radius:0;margin-top:0}
+  .details-fold{display:block}
+  .details-fold summary{display:none}
+  .case-scroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<div class="brand-header">
+  <div class="brand-inner">
+    <div class="brand-left">
+      <span class="brand-credit">聪猫科技出品</span>
+      <div class="brand-name"><b>高德门店增长服务</b> · 宠物医院单平台诊断</div>
+    </div>
+    <nav class="nav">
+      <a href="#basic">01 基础信息</a>
+      <a href="#data">02 经营数据</a>
+      <a href="#diagnosis">03 页面诊断</a>
+      <a href="#metrics">04 转化指标</a>
+      <a href="#competitor">05 竞品对比</a>
+      <a href="#case">06 合作案例</a>
+      <a href="#service">07 增值服务</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <span class="kicker">GAODE STORE DIAGNOSTIC REPORT · 2026.12</span>
+  <h1>贝思特24小时动物医院丽都路店</h1>
+  <div class="hero-sub">高德门店经营分析报告 / Amap Store Performance Diagnostic</div>
+  <div class="hero-tags">
+    <span class="htag">527 人去过</span>
+    <span class="htag">V 认证 · 收录 4 年</span>
+    <span class="htag good">24 小时营业</span>
+    <span class="htag good">三率全领先</span>
+    <span class="htag alert">曝光仅 1 万</span>
+    <span class="htag alert">评价含 2 条 0.5 分</span>
+  </div>
+</header>
+
+<section id="basic">
+  <h2><span class="num">01</span> 基础信息 <span class="en">/ Basic Information</span></h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <tr><th>项目</th><th>内容</th></tr>
+      <tr><td>门店名称</td><td>贝思特24小时动物医院丽都路店</td></tr>
+      <tr><td>门店分类</td><td>宠物医院</td></tr>
+      <tr><td>所在区域</td><td>四川省成都市武侯区</td></tr>
+      <tr><td>详细地址</td><td>丽都路601号</td></tr>
+      <tr><td>认证与年限</td><td>V 认证；页面显示<b>收录 4 年</b></td></tr>
+      <tr><td>服务标签</td><td>免排队 · 犬类服务 · 猫咪服务；门店图片可见猫科 / 内科 / 牙科 / 骨科字样</td></tr>
+      <tr><td>营业时间</td><td><b>24 小时营业</b>（截图时为营业中），与店名一致</td></tr>
+      <tr><td>去过人数</td><td><b>527 人去过</b></td></tr>
+      <tr><td>评价情况</td><td>截图可见 <b>5 条</b>：2 条 0.5 分、1 条 4 分、2 条 5 分；低分集中在费用与流程透明度</td></tr>
+      <tr><td>照片数</td><td><b>14 张</b>（门头、诊区、宠物照等）</td></tr>
+      <tr><td>团购露出</td><td>本店截图未见明确团购套餐露出；竞品均有团购价与折扣</td></tr>
+      <tr><td>商家指数分</td><td><b>1.8 分</b>，低于同行平均 <b>67.6%</b>（来自高德经营报告）</td></tr>
+      <tr><td>竞争环境</td><td>周边 3km 同行 <b>34 家</b>，其中已合作 <b>9 家</b>（约 26.5%）</td></tr>
+      <tr><td>信息一致性</td><td><b>店名、列表页、详情页均标注 24 小时营业</b> —— 无名称与时间冲突，是本店重要信任资产</td></tr>
+      <tr><td>直接竞品</td><td>瑞派华茜 5.4km（V6 · 24h · ¥68）· 它爱蓝光 5.9km（V6 · ¥69）· 萌宠佳园 6.6km（V6 · 24h · ¥80）· 汪喵太 10.5km（V6 · 24h · ¥634）</td></tr>
+    </table>
+  </div>
+  <details class="details-fold">
+    <summary>展开查看门店详情页截图（照片 / 名称 / 标签 / 营业时间）</summary>
+    <div class="case-scroll"><img src="https://workbuddy-space-static.codebuddy.work/image/wKm3xgdddKhbb4PBQrF47D.jpg" alt="贝思特门店详情页：照片、名称、服务标签与营业时间" loading="lazy" width="1174" height="967"></div>
+  </details>
+  <p class="source-line">信息来源：高德地图搜索列表页 / 门店详情页 / 评价页 / 图片页 / 经营分析后台截图</p>
+</section>
+
+<section id="data">
+  <h2><span class="num">02</span> 经营数据现状 <span class="en">/ Business Data Status</span></h2>
+
+  <div class="snapshot">
+    <div class="snap-card"><div class="k">曝光量</div><div class="v">1万</div><div class="u">周边 35.7万</div></div>
+    <div class="snap-card"><div class="k">搜索量</div><div class="v">1,830</div><div class="u">周边 9万</div></div>
+    <div class="snap-card"><div class="k">点击量</div><div class="v">422</div><div class="u">周边 1.3万</div></div>
+    <div class="snap-card success"><div class="k">导航量</div><div class="v">223</div><div class="u">点击转化 52.8%</div></div>
+    <div class="snap-card success"><div class="k">来电量</div><div class="v">26</div><div class="u">点击转化 6.1%</div></div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <tr><th>指标</th><th>本店</th><th>周边</th><th>同城</th><th>诊断</th></tr>
+      <tr><td>曝光量</td><td>1万</td><td>35.7万</td><td>853.7万</td><td class="gap-bad">绝对量显著低于区域汇总</td></tr>
+      <tr><td>搜索量</td><td>1,830</td><td>9万</td><td>223万</td><td class="gap-bad">入口规模偏小</td></tr>
+      <tr><td>泛搜量</td><td>1,195</td><td>6.9万</td><td>176.5万</td><td class="gap-warn">就近泛需求捕获不足</td></tr>
+      <tr><td>精搜量</td><td>635</td><td>2.1万</td><td>46.5万</td><td class="gap-good">精搜占比 34.7%，高于周边与同城</td></tr>
+      <tr><td>点击量</td><td>422</td><td>1.3万</td><td>32.5万</td><td class="gap-bad">点击基数小</td></tr>
+      <tr><td>曝光 → 点击</td><td><b>4.0%</b></td><td>3.5%（比您低 11.8%）</td><td>3.7%（比您低 8.1%）</td><td class="gap-good">跑赢周边与同城</td></tr>
+      <tr><td>导航量</td><td>223</td><td>6,445</td><td>13.7万</td><td>—</td></tr>
+      <tr><td>点击 → 导航</td><td><b>52.8%</b></td><td>45.3%（比您低 14%）</td><td>39.9%（比您低 24.3%）</td><td class="gap-good">到店意图极强</td></tr>
+      <tr><td>来电量</td><td>26</td><td>795</td><td>2万</td><td>—</td></tr>
+      <tr><td>点击 → 来电</td><td><b>6.1%</b></td><td>5.0%（比您低 17.8%）</td><td>5.7%（比您低 7.3%）</td><td class="gap-good">咨询转化领先</td></tr>
+    </table>
+  </div>
+
+  <h3>漏斗达成率 <span class="impact">单店 vs 周边汇总，仅看相对量级</span></h3>
+  <div class="funnel">
+    <div class="funnel-head"><span>环节</span><span>本店 / 周边达成率</span><span>绝对值</span></div>
+    <div class="funnel-row"><span class="label">曝光</span><div class="bar"><div class="fill" style="width:2.8%"></div></div><span class="ratio">1万 / 35.7万</span></div>
+    <div class="funnel-row"><span class="label">搜索</span><div class="bar"><div class="fill" style="width:2.0%"></div></div><span class="ratio">1,830 / 9万</span></div>
+    <div class="funnel-row"><span class="label">点击</span><div class="bar"><div class="fill" style="width:3.2%"></div></div><span class="ratio">422 / 1.3万</span></div>
+    <div class="funnel-row"><span class="label">导航</span><div class="bar"><div class="fill green" style="width:3.5%"></div></div><span class="ratio">223 / 6,445</span></div>
+    <div class="funnel-row"><span class="label">来电</span><div class="bar"><div class="fill green" style="width:3.3%"></div></div><span class="ratio">26 / 795</span></div>
+  </div>
+
+  <div class="mini-grid">
+    <div class="mini-card"><div class="t">本店精搜占搜索比</div><div class="n">34.7%</div><div class="d">周边 23.3% · 同城 20.9%</div></div>
+    <div class="mini-card"><div class="t">本店泛搜占搜索比</div><div class="n">65.3%</div><div class="d">周边 76.7% · 同城 79.1%</div></div>
+    <div class="mini-card"><div class="t">高德报告诊断标签</div><div class="n" style="font-size:18px">商家指数分低 · 高竞争</div><div class="d">1.8 分，低于同行平均 67.6%</div></div>
+  </div>
+
+  <div class="hl">
+    <div class="hl-card good">
+      <b>核心亮点</b>
+      <span>三段转化率全部跑赢：曝光→点击 4.0%、点击→导航 52.8%、点击→来电 6.1%。<b>24 小时营业名称与页面一致</b>，V 认证 + 收录 4 年 + 14 张照片，基础信任资产完整。</span>
+    </div>
+    <div class="hl-card bad">
+      <b>核心短板</b>
+      <span>曝光 1 万、点击 422、来电 26，绝对量仍小；商家指数分 1.8，低于同行平均 67.6%；可见评价含 2 条 0.5 分，聚焦费用与流程；本店团购未露出，竞品价格锚点齐全。</span>
+    </div>
+    <div class="hl-card amber summary wide">
+      <b>突破口</b>
+      <span>承接效率已经验证，下一步应放大入口并修信任：保持 24 小时信息一致性，补团购套餐与价格锚点，处理低分评价暴露的费用/流程问题，再配合关键词覆盖与本地推广扩大曝光。到店量与预约表单数据未提供，需补充以评估完整链路。</span>
+    </div>
+  </div>
+
+  <details class="details-fold">
+    <summary>展开查看高德经营数据后台截图</summary>
+    <div class="case-scroll"><img src="https://workbuddy-space-static.codebuddy.work/image/dJnG1X3HDedL3ufG6EuHUS.png" alt="高德经营数据表" loading="lazy" width="836" height="688"></div>
+  </details>
+
+  <details class="details-fold">
+    <summary>展开查看高德经营分析报告长图</summary>
+    <div class="case-scroll"><img src="https://workbuddy-space-static.codebuddy.work/image/qSnDHuOzLcTaxMfw6RvVUH.jpg" alt="高德经营分析报告长图" loading="lazy" width="206" height="1920"></div>
+  </details>
+
+  <p class="source-line">数据来源：高德地图经营分析后台（单店与周边/同城为不同口径，绝对量不直接横比）</p>
+</section>
+
+<section id="diagnosis">
+  <h2><span class="num">03</span> 页面诊断 5 要素 <span class="en">/ 5-Element Page Diagnostic</span></h2>
+
+  <div class="diag">
+    <h3><span class="no">要素一</span><span class="sep">|</span> 头图 / 封面 <span class="impact">影响曝光→点击</span></h3>
+    <div class="diag-body">
+      <span class="diag-label bad">问题</span>
+      <p>列表卡片首图是门头楼体实景，可见“猫科 / 内科 / 牙科 / 骨科”与绿色招牌，但招牌和入口在卡片里被裁切，识别不完整；卡片右侧有 V 认证、24 小时营业、527 人去过、免排队/犬类/猫咪服务标签，信息量优于空白门店，但缺少团购价、视频或咨询入口等强转化角标。</p>
+      <span class="diag-label good">解法</span>
+      <p>① 首图换成<b>完整绿色招牌 + 入口实景</b>，正面、光线足、无遮挡；② 图片组按“门头 → 前台 → 诊室 → 设备 → 住院区”排序；③ 上架团购后争取列表卡片露出价格角标；④ 利用 14 张照片基础补充视频相册，提升列表页吸引力。</p>
+    </div>
+    <div class="diag-fig"><img src="https://workbuddy-space-static.codebuddy.work/image/qtHqrXn3DZtSP1zeKIQU1B.png" alt="贝思特搜索列表卡片头图" loading="lazy" width="1171" height="371"></div>
+  </div>
+
+  <div class="diag">
+    <h3><span class="no">要素二</span><span class="sep">|</span> 门店名称 + 服务标签 <span class="impact">影响点击→导航</span></h3>
+    <div class="diag-body">
+      <span class="diag-label good">优势</span>
+      <p>名称“贝思特24小时动物医院丽都路店”与详情页“24 小时营业”<b>完全一致</b>，解决了很多急诊医院“店名写24h、实际早关门”的信任硬伤；V 认证、收录 4 年、14 张照片、免排队/犬类/猫咪服务标签，构成了较完整的第一屏。</p>
+      <span class="diag-label bad">问题</span>
+      <p>服务标签仅 3 项，少于竞品的 4–5 项；门头虽有猫科/内科/牙科/骨科，但这些专科能力未转成可搜索标签；本店截图未见团购露出，用户在列表页难以形成价格判断。点击→导航 52.8% 虽高，但绝对导航量只有 223。</p>
+      <span class="diag-label good">解法</span>
+      <p>① 保持名称与时间一致，并将夜间急诊电话、可接诊范围写进详情页；② 标签补齐为真实可验证的“宠物急诊 / 宠物体检 / 宠物绝育 / 牙科 / 骨科 / 猫科 / 犬类服务”；③ 用专科能力做差异化，避免只与竞品拼“24小时”。</p>
+      <div class="tag-row"><span class="tag green">24小时营业一致</span><span class="tag">免排队</span><span class="tag">犬类服务</span><span class="tag">猫咪服务</span><span class="tag amber">标签可扩充</span></div>
+    </div>
+    <div class="diag-fig"><img src="https://workbuddy-space-static.codebuddy.work/image/b3yKU07AQWsD9hOusXEimk.png" alt="贝思特门店详情页首屏" loading="lazy" width="1173" height="511"></div>
+  </div>
+
+  <div class="diag">
+    <h3><span class="no">要素三</span><span class="sep">|</span> 评价 + 评分 <span class="impact">影响点击→来电</span></h3>
+    <div class="diag-body">
+      <span class="diag-label bad">问题</span>
+      <p>截图可见 5 条评价，其中 <b>2 条为 0.5 分</b>，低分内容集中在“句句引导消费”“手术监控没有、用药风险不提前规避”“拔牙报价三四千、实收六七千”，直接指向费用透明度与流程告知。另有 4 分评价认可离家近、医生护士负责，5 分评价提到张医生与预约体验，说明服务本身有正向基础。</p>
+      <span class="diag-label good">解法</span>
+      <p>① 对低分评价做专业、事实性回复，公开费用告知、手术监控与用药风险说明的改进动作，不争辩、不泄隐私；② 前台建立费用确认与项目告知 SOP，降低“引导消费”感知；③ 邀请真实满意用户带凭证、带图留评，目标 3 个月新增 30 条以上；④ 不返现、不送礼诱导、不删差评。</p>
+    </div>
+    <div class="diag-fig"><img src="https://workbuddy-space-static.codebuddy.work/image/5P3aSB0osQAlS9OlKBZ3ZE.jpg" alt="贝思特评价页截图" loading="lazy" width="1019" height="1920"></div>
+  </div>
+
+  <div class="diag">
+    <h3><span class="no">要素四</span><span class="sep">|</span> 团购 + 优惠 <span class="impact">影响点击→导航</span></h3>
+    <div class="diag-body">
+      <span class="diag-label bad">问题</span>
+      <p>本店截图未见明确团购露出，而同屏竞品均有清晰价格锚点：瑞派华茜 ¥68 / 3.8 折、它爱蓝光 ¥69 / 1.9 折、萌宠佳园 ¥80 / 3.1 折、汪喵太 ¥634 / 1.7 折。用户在高德列表页可直接比价，本店缺少进入比价链路的入口。</p>
+      <span class="diag-label good">解法</span>
+      <p>① 按真实成本与页面公示价上架“新宠体检 / 年度体检 / 牙科或术后护理”套餐，参考同商圈 ¥68–634 价格带；② 争取列表卡片露出团购价与折扣角标；③ 套餐名嵌入“成都 / 武侯 / 丽都路 / 24小时 / 宠物体检”等词；④ 把“24小时 + 专科能力”做成套餐权益，而非只拼低价。</p>
+      <div class="no-data">
+        <div class="no-data-title">本店团购露出不足</div>
+        <div class="no-data-sub">同屏竞品均有团购价与折扣，本店缺少比价入口</div>
+      </div>
+      <div class="no-data">
+        <div class="no-data-title" style="font-size:14px">同屏可见团购价格带</div>
+        <div class="nc-row"><span class="nc-name">瑞派华茜动物医院 24h（5.4km · V6）</span><span class="nc-price">¥68 · 3.8折</span></div>
+        <div class="nc-row"><span class="nc-name">它爱动物医院 · 蓝光店（5.9km）</span><span class="nc-price">¥69 · 1.9折</span></div>
+        <div class="nc-row"><span class="nc-name">萌宠佳园宠物诊所（6.6km · V6）</span><span class="nc-price">¥80 · 3.1折</span></div>
+        <div class="nc-row"><span class="nc-name">汪喵太医院（10.5km · V6）</span><span class="nc-price">¥634 · 1.7折</span></div>
+        <div class="no-data-sub" style="margin-top:10px">价格以页面公示为准，不虚构折扣</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diag">
+    <h3><span class="no">要素五</span><span class="sep">|</span> 营业时间 <span class="impact">影响来电转化</span></h3>
+    <div class="diag-body">
+      <span class="diag-label good">优势</span>
+      <p>店名、列表页、详情页都明确标注 <b>24 小时营业</b>，且截图时为“营业中”，不存在名称与时间冲突。这是本店相对很多“伪24小时”门店的稀缺资产，也是点击→导航 52.8%、点击→来电 6.1% 双双领先的重要基础。</p>
+      <span class="diag-label bad">问题</span>
+      <p>竞品中瑞派华茜、萌宠佳园、汪喵太均为真 24 小时，它爱蓝光为 09:00–21:00；“24小时”在本商圈并非独占。若只把 24 小时写在名称里，而不把夜间急诊电话、接诊范围、费用说明做成转化组件，优势会被竞品的团购与咨询入口抵消。</p>
+      <span class="diag-label good">解法</span>
+      <p>① 保持页面时间一致，并公示夜间急诊电话与一键拨号；② 在详情页明示夜间可处理项目与转诊边界，避免用户到店后落差；③ 配合费用透明话术与评价回复，把“24小时”从名称资产变成信任闭环。</p>
+      <div class="hour-box">
+        <div class="hour-title">24 小时营业对照</div>
+        <div class="hour-time">本店：24 小时营业（名称与页面一致）</div>
+        <div class="nc-row"><span class="nc-name">瑞派华茜动物医院 24h（5.4km · V6）</span><b>24 小时营业</b></div>
+        <div class="nc-row"><span class="nc-name">萌宠佳园宠物诊所（6.6km · V6）</span><b>24 小时营业</b></div>
+        <div class="nc-row"><span class="nc-name">汪喵太医院（10.5km · V6）</span><b>24 小时营业</b></div>
+        <div class="nc-row"><span class="nc-name">它爱动物医院 · 蓝光店（5.9km）</span><b>09:00–21:00</b></div>
+        <div class="hour-note">本店信息一致性是优势；下一步要把 24 小时转成夜间咨询与到店转化组件</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="source-line">截图来源：高德搜索列表页 / 门店详情页 / 评价页 / 图片页实拍</p>
+</section>
+
+<section id="metrics">
+  <h2><span class="num">04</span> 核心转化指标 <span class="en">/ Core Conversion Metrics</span></h2>
+  <div class="metric-grid">
+    <div class="metric-card good">
+      <div class="mc-label">曝光 → 点击</div>
+      <div class="mc-value">4.0%</div>
+      <div class="mc-compare">周边 3.5% · 同城 3.7%</div>
+      <div class="mc-note">周边比您低 11.8%，同城比您低 8.1% —— 前端吸引力领先</div>
+    </div>
+    <div class="metric-card good">
+      <div class="mc-label">点击 → 导航</div>
+      <div class="mc-value">52.8%</div>
+      <div class="mc-compare">周边 45.3% · 同城 39.9%</div>
+      <div class="mc-note">周边比您低 14%，同城比您低 24.3% —— 到店意图极强</div>
+    </div>
+    <div class="metric-card good">
+      <div class="mc-label">点击 → 来电</div>
+      <div class="mc-value">6.1%</div>
+      <div class="mc-compare">周边 5.0% · 同城 5.7%</div>
+      <div class="mc-note">周边比您低 17.8%，同城比您低 7.3% —— 咨询转化领先</div>
+    </div>
+  </div>
+  <div class="summary good">
+    <b>结论：三段转化率全领先，但入口绝对量偏小。</b>
+    <span>本店不是“转化差”，而是“来的人少”。曝光 1 万、点击 422、来电 26，规模远低于周边汇总，但每一段的效率都高于周边与同城，说明页面信息与用户意图匹配度好。当前最该做的是<b>修复评价与团购短板、放大关键词与本地流量</b>，而不是推翻现有页面结构。</span>
+  </div>
+  <p class="source-line">数据来源：高德地图经营分析后台；转化率对比口径为后台展示口径</p>
+</section>
+
+<section id="competitor">
+  <h2><span class="num">05</span> 周边竞品对比 <span class="en">/ Local Competitor Comparison</span></h2>
+  <div class="table-scroll">
+    <table>
+      <tr><th>店名</th><th>距离</th><th>认证</th><th>标签</th><th>营业时间</th><th>团购</th><th>经营状态</th></tr>
+      <tr><td><b>贝思特24小时动物医院丽都路店</b></td><td>本店</td><td>V认证 · 收录4年</td><td>免排队 · 犬类服务 · 猫咪服务</td><td><b>24 小时营业</b></td><td>未见明确露出</td><td><b>527人去过 · 14张照片 · 评价含2条0.5分</b></td></tr>
+      <tr><td>瑞派华茜动物医院24小时（高新…）</td><td>5.4km</td><td>V6</td><td>宠物医疗 · 全科医院 · 转诊中心 · 犬类服务</td><td><b>24 小时营业</b></td><td>¥68 · 3.8折 新宠到家/传染病筛查</td><td>11分钟前有人咨询 · 住院每天视频反馈</td></tr>
+      <tr><td>它爱动物医院 · 蓝光店 · 犬猫内…</td><td>5.9km</td><td>V6</td><td>宠物医保定点 · 免疫定点医院 · 宠物疫苗接种</td><td>09:00–21:00</td><td>¥69 · 1.9折 新宠到家体检</td><td>237人去过 · 有视频/图片角标</td></tr>
+      <tr><td>萌宠佳园宠物诊所</td><td>6.6km</td><td>V6</td><td>宠物医疗 · 宠物零食 · 24小时急诊 · 宠物疫苗</td><td><b>24 小时营业</b></td><td>¥80 · 3.1折 宠物年度体检B超</td><td>159人去过 · 服务态度评价正向</td></tr>
+      <tr><td>汪喵太医院</td><td>10.5km</td><td>V6</td><td>宠物体检 · 可带宠物 · 免排队 · 宠物绝育</td><td><b>24 小时营业</b></td><td>¥634 · 1.7折 首年健康管理包</td><td>1108人去过 · 检查全程可看</td></tr>
+    </table>
+  </div>
+
+  <div class="cred-card">
+    <b>经营报告中的竞争环境</b>
+    <span>周边 3km 同行 <b>34 家</b>，已合作 <b>9 家</b>；热门关键词包含“24小时、宠物医院、动物医院、宠物诊所、宠物体检”等，热门同行包括瑞派华茜、萌宠佳园、它爱动物医院等。报告标签为<b>高竞争</b>：周边同行数量多，用户搜索分流明显，自然曝光易被同类商家挤压。</span>
+  </div>
+
+  <div class="summary warn">
+    <b>竞品格局总结</b>
+    <span>本店的差异化不是“有没有24小时”，而是<b>24小时信息一致 + V认证 + 收录4年 + 527人去过</b>。但竞品把 V6、24小时、4–5 项标签、团购价和咨询入口打包成完整比价链路。尤其汪喵太 1108 人去过、瑞派华茜 11 分钟前有人咨询，说明高德用户正在实时比较。本店需要把团购、评价与夜间咨询入口补齐，才能把已有的高转化率转化成更大规模。</span>
+  </div>
+
+  <details class="details-fold">
+    <summary>展开查看周边竞对搜索结果截图</summary>
+    <div class="case-scroll"><img src="https://workbuddy-space-static.codebuddy.work/image/VcOy4SY8ahaDi74xBKW83T.jpg" alt="周边竞对搜索结果与团购价格截图" loading="lazy" width="1152" height="1920"></div>
+  </details>
+  <p class="source-line">截图来源：高德搜索结果页 / 门店详情页 / 经营分析后台</p>
+</section>
+
+<section id="case">
+  <h2><span class="num">06</span> 合作案例 <span class="en">/ Cooperation Case</span></h2>
+  <div class="cred-card">
+    <b>高德优秀合作案例</b>
+    <span>合作前后对比（累计）：曝光量 <b>+135%</b>、搜索量 <b>+26%</b>、访问量 <b>+404%</b>、来电量 <b>+36%</b>。案例图中还显示广告总曝光约 1.51 万、点击 579、消费 562.13 等投放数据；具体标签以原图为准。</span>
+  </div>
+  <div class="case-grid">
+    <div class="case-card"><div class="k">曝光提升</div><div class="v">+135%</div></div>
+    <div class="case-card"><div class="k">搜索提升</div><div class="v">+26%</div></div>
+    <div class="case-card"><div class="k">访问提升</div><div class="v">+404%</div></div>
+    <div class="case-card"><div class="k">来电提升</div><div class="v">+36%</div></div>
+  </div>
+  <div class="summary good">
+    <b>对本店的启示</b>
+    <span>案例店先完善页面与营销信息，再通过广告放大入口；本店三段转化率已全面领先，更应走“先修评价与团购、再放大流量”的路径。案例数据仅作参考，不代表本店效果承诺。</span>
+  </div>
+  <details class="details-fold">
+    <summary>展开查看合作案例长图</summary>
+    <div class="case-scroll"><img src="https://workbuddy-space-static.codebuddy.work/image/yzPgiGkUounqlzl69vhjQU.jpg" alt="高德合作案例长图" loading="lazy" width="133" height="800"></div>
+  </details>
+  <p class="source-line">案例数据来源：用户提供的高德合作案例截图；案例效果不代表本店承诺</p>
+</section>
+
+<section id="service">
+  <h2><span class="num">07</span> 增值服务 <span class="en">/ Value-added Services</span></h2>
+  <div class="service-grid">
+    <div class="service-card"><h4>到店客服前台培训</h4></div>
+    <div class="service-card"><h4>数据运营分析</h4></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credit">聪猫科技出品</div>
+    <div><b>贝思特24小时动物医院丽都路店</b> · 高德门店经营分析报告</div>
+    <div style="margin-top:6px;opacity:.8">数据来源：高德地图经营分析后台、门店/评价/搜索结果截图及高德合作案例 · 报告生成时间：2026-12-11</div>
+  </div>
+</footer>
+
+<button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
+
+</body>
+</html>
